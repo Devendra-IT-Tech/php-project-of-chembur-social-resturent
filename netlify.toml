@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# This is a plain HTML/CSS + PHP project with no framework, package manager or
+# build tool. Netlify serves static files only and cannot execute PHP, so the
+# build copies just the static site (the HTML home page and the Asset folder)
+# into `public`. Publishing the repository root instead would serve the .php
+# files as plain text, including the database credentials in includes/db.php.
+[build]
+  command = "rm -rf public && mkdir -p public && cp ChemburSocial.html public/ && cp -R Asset public/"
+  publish = "public"
+
+# The home page is ChemburSocial.html (there is no index.html), so serve it at "/".
+[[redirects]]
+  from = "/"
+  to = "/ChemburSocial.html"
+  status = 200
